@@ -1,20 +1,9 @@
 <template>
-  <div id="app">
-    <Main msg="EAF can now use Vue.js to write applications!"/>
-  </div>
+  <CameraView />
 </template>
 
-<script>
- import Main from './components/Main.vue'
-
- export default {
-   name: 'App',
-   components: {
-     Main
-   },
-   mounted() {
-   }
- }
+<script setup>
+import CameraView from './components/Main.vue'
 </script>
 
 <style>

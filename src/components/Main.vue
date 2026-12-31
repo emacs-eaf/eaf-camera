@@ -9,10 +9,7 @@
  import { QWebChannel } from "qwebchannel";
 
  export default {
-   name: 'HelloWorld',
-   props: {
-     msg: String
-   },
+   name: 'CameraView',
    data() {
      return {
        videoStream: null,
@@ -23,8 +20,8 @@
      };
    },
    created() {
-     // eslint-disable-next-line no-undef
-     new QWebChannel(qt.webChannelTransport, channel => {
+     if (!window.qt) return;
+     new QWebChannel(window.qt.webChannelTransport, channel => {
        window.pyobject = channel.objects.pyobject;
        this.pyobject = window.pyobject;
      });
@@ -37,7 +34,7 @@
      // Delay camera initialization to give page more loading time
      setTimeout(() => this.initCamera(), 300);
    },
-   beforeDestroy() {
+   beforeUnmount() {
      this.releaseCamera();
    },
    methods: {
@@ -128,7 +125,7 @@
          }
          
          const base64String = await this.captureVideoFrame(this.$refs.video);
-         this.pyobject.save_screenshot(base64String);
+         await this.pyobject.save_screenshot(base64String);
        } catch (error) {
          console.error("Photo capture error:", error);
        }

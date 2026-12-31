@@ -18,3 +18,9 @@ Camera application for the [Emacs Application Framework](https://github.com/emac
 | `c` | js_capture |
 | `<f12>` | open_devtools |
 
+
+### Frontend development
+
+Use Node.js 22.13+ (or a newer LTS) with npm. Run `npm ci`, `npm run lint`
+and `npm run build`. EAF loads `dist/index.html` from disk and provides the
+Qt WebChannel used to save photos. Run `npm run serve` for a browser preview.
